@@ -1,0 +1,41 @@
+{
+ "run_dir": "results/rerun-1",
+ "n_windows": 9,
+ "planned_n": 24,
+ "under_powered": true,
+ "primary": {
+  "mean_contrast": 0.09989791207493967,
+  "sd_contrast": 0.05406530202097667,
+  "t_quantile_0975": 2.3060041352041516,
+  "ci95": [
+   0.058339642064461815,
+   0.14145618208541752
+  ],
+  "target": "mean >= 0.05 and ci95 lower bound > 0",
+  "verdict": "target met"
+ },
+ "sign_test_positive": 9,
+ "discordant_windows": 7,
+ "discordant_floor_met": true,
+ "karma_beats_maxmin": {
+  "common": 2,
+  "per_user": 9
+ },
+ "ordering_strict_lt_maxmin_lt_karma": {
+  "common": 2,
+  "per_user": 9
+ },
+ "mechanism_per_user_karma_spread_below_maxmin": 9,
+ "mean_usage": {
+  "common": {
+   "strict": 0.05962876543209877,
+   "maxmin": 0.8218023456790123,
+   "karma": 0.8218023456790123
+  },
+  "per_user": {
+   "strict": 0.06956604938271604,
+   "maxmin": 0.6361982716049384,
+   "karma": 0.6361982716049384
+  }
+ }
+}

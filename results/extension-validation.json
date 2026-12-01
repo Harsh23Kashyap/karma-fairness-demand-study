@@ -1,0 +1,287 @@
+{
+ "label": "separately implemented local validation",
+ "validator": "validate/validate_extension.py",
+ "inputs": {
+  "results/extension-run-2/windows.json": "6fb16f5c13d3e3b5071ff0a1c851cd5a0fb7b77df220a4279aca3040f790d55b",
+  "results/extension-run-2/progress.jsonl": "d7252d0ec5188da5a35a5b448ad3891a0c0f8266ff9715afb83480538d4be51b",
+  "results/extension-run-2/primary.json": "b6ee84b5857777514b0b105fd19eb8e8afaa5868ad98e26b94d03da8078dc084",
+  "results/freeze.json": "8b02e57f3a9bf1cbec49885df054c1260c3417872d43369e5a1127a2b11845c4",
+  "PROTOCOL.md": "91b5d06c46452986e0342c1eb906e3b0e8a5f4370eb5cb1b62263434838f6b27"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "candidate count is 22 by the cohort rule",
+   "ok": true,
+   "detail": "22 candidates"
+  },
+  {
+   "name": "cohort_size equals number of windows",
+   "ok": true,
+   "detail": "9 vs 9"
+  },
+  {
+   "name": "progress scanned candidates in rule order",
+   "ok": true,
+   "detail": "22 progress rows"
+  },
+  {
+   "name": "cohort membership equals eligible windows in progress",
+   "ok": true,
+   "detail": "9 eligible, 9 in cohort"
+  },
+  {
+   "name": "scan stopped at 24 eligible or exhausted candidates",
+   "ok": true,
+   "detail": "22 of 22 scanned"
+  },
+  {
+   "name": "seed equals candidate position",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "windows in strictly increasing time order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no development-slice window in cohort",
+   "ok": true,
+   "detail": "0 dev windows"
+  },
+  {
+   "name": "fairness and usage within [0, 1]",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "100 users with demand per scheme and scaling",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "D = fairness(karma) - fairness(maxmin) per window and scaling",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "C = D(per_user) - D(common) per window",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "usage(karma) equals usage(maxmin)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "primary n_windows",
+   "ok": true,
+   "detail": "9"
+  },
+  {
+   "name": "under_powered flag",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "mean_contrast",
+   "ok": true,
+   "detail": "0.099898"
+  },
+  {
+   "name": "sd_contrast",
+   "ok": true,
+   "detail": "0.054065"
+  },
+  {
+   "name": "t quantile (own integration, 1e-6)",
+   "ok": true,
+   "detail": "2.306004"
+  },
+  {
+   "name": "ci95 (1e-6, follows t quantile)",
+   "ok": true,
+   "detail": "[0.05834, 0.141456]"
+  },
+  {
+   "name": "verdict matches target rule",
+   "ok": true,
+   "detail": "target met"
+  },
+  {
+   "name": "sign_test_positive",
+   "ok": true,
+   "detail": "9"
+  },
+  {
+   "name": "discordant_windows",
+   "ok": true,
+   "detail": "7"
+  },
+  {
+   "name": "mechanism_per_user_karma_spread_below_maxmin",
+   "ok": true,
+   "detail": "9"
+  },
+  {
+   "name": "discordant floor flag",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "karma_beats_maxmin",
+   "ok": true,
+   "detail": "{\"common\": 2, \"per_user\": 9}"
+  },
+  {
+   "name": "ordering_strict_lt_maxmin_lt_karma",
+   "ok": true,
+   "detail": "{\"common\": 2, \"per_user\": 9}"
+  },
+  {
+   "name": "mean_usage",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sealed file hashes match results/freeze.json",
+   "ok": true,
+   "detail": "7 of 7 match"
+  },
+  {
+   "name": "primary.json run_dir matches",
+   "ok": true,
+   "detail": "results/extension-run-2"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder two windows",
+   "rejected": true,
+   "failed_checks": [
+    "cohort membership equals eligible windows in progress",
+    "windows in strictly increasing time order"
+   ]
+  },
+  {
+   "name": "score change: one Karma fairness +0.01",
+   "rejected": true,
+   "failed_checks": [
+    "D = fairness(karma) - fairness(maxmin) per window and scaling"
+   ]
+  },
+  {
+   "name": "score change: one contrast +0.001",
+   "rejected": true,
+   "failed_checks": [
+    "C = D(per_user) - D(common) per window",
+    "mean_contrast",
+    "sd_contrast",
+    "ci95 (1e-6, follows t quantile)"
+   ]
+  },
+  {
+   "name": "membership change: drop a window",
+   "rejected": true,
+   "failed_checks": [
+    "cohort membership equals eligible windows in progress",
+    "primary n_windows",
+    "mean_contrast",
+    "sd_contrast",
+    "t quantile (own integration, 1e-6)",
+    "ci95 (1e-6, follows t quantile)",
+    "sign_test_positive",
+    "discordant_windows",
+    "mechanism_per_user_karma_spread_below_maxmin",
+    "karma_beats_maxmin",
+    "ordering_strict_lt_maxmin_lt_karma",
+    "mean_usage"
+   ]
+  },
+  {
+   "name": "membership change: add a dev-slice window",
+   "rejected": true,
+   "failed_checks": [
+    "cohort membership equals eligible windows in progress",
+    "seed equals candidate position",
+    "no development-slice window in cohort",
+    "primary n_windows",
+    "mean_contrast",
+    "sd_contrast",
+    "t quantile (own integration, 1e-6)",
+    "ci95 (1e-6, follows t quantile)",
+    "sign_test_positive",
+    "discordant_windows",
+    "mechanism_per_user_karma_spread_below_maxmin",
+    "karma_beats_maxmin",
+    "ordering_strict_lt_maxmin_lt_karma",
+    "mean_usage"
+   ]
+  },
+  {
+   "name": "label flip: karma and maxmin swapped in one window",
+   "rejected": true,
+   "failed_checks": [
+    "D = fairness(karma) - fairness(maxmin) per window and scaling",
+    "discordant_windows",
+    "karma_beats_maxmin",
+    "ordering_strict_lt_maxmin_lt_karma"
+   ]
+  },
+  {
+   "name": "label flip: common and per_user swapped in one window",
+   "rejected": true,
+   "failed_checks": [
+    "C = D(per_user) - D(common) per window",
+    "mean_usage"
+   ]
+  },
+  {
+   "name": "seed change in one window",
+   "rejected": true,
+   "failed_checks": [
+    "seed equals candidate position"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.09989791207493967,
+  "n_windows": 9,
+  "mean_contrast": 0.09989791207493967,
+  "sd_contrast": 0.05406530202097667,
+  "t_quantile_0975": 2.3060041352040965,
+  "ci95": [
+   0.05833964206446281,
+   0.14145618208541655
+  ],
+  "target_met": true,
+  "sign_test_positive": 9,
+  "discordant_windows": 7,
+  "karma_beats_maxmin": {
+   "common": 2,
+   "per_user": 9
+  },
+  "ordering_strict_lt_maxmin_lt_karma": {
+   "common": 2,
+   "per_user": 9
+  },
+  "mechanism_per_user_karma_spread_below_maxmin": 9,
+  "mean_usage": {
+   "common": {
+    "strict": 0.05962876543209877,
+    "maxmin": 0.8218023456790123,
+    "karma": 0.8218023456790123
+   },
+   "per_user": {
+    "strict": 0.06956604938271604,
+    "maxmin": 0.6361982716049384,
+    "karma": 0.6361982716049384
+   }
+  }
+ },
+ "not_checked": [
+  "per-user fairness and usage from allocations: windows.json stores per-scheme metrics, not per-user allocation series, so welfare min/max is not recomputed from raw allocations"
+ ]
+}

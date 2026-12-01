@@ -1,0 +1,144 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "text": "Over 9 evaluation windows (24 planned), the paired contrast C had mean 0.100 with 95% t interval [0.058, 0.141], meeting the sealed target.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-run-2/primary.json#/primary/mean_contrast",
+    "results/extension-run-2/primary.json#/primary/ci95",
+    "results/extension-run-2/primary.json#/n_windows",
+    "results/extension-run-2/primary.json#/planned_n",
+    "results/extension-validation.json#/passed"
+   ],
+   "display_values": [
+    "9",
+    "24",
+    "0.100",
+    "95",
+    "0.058",
+    "0.141"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "C was positive in 9 of 9 windows, and 7 of 9 windows were discordant.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-run-2/primary.json#/sign_test_positive",
+    "results/extension-run-2/primary.json#/discordant_windows"
+   ],
+   "display_values": [
+    "9",
+    "7"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "With equal average demand per warehouse, Karma beat max-min in 9 of 9 windows: mean fairness 0.108 against 0.037.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-run-2/primary.json#/karma_beats_maxmin/per_user",
+    "results/findings-summary.json#/per_user/mean_fairness"
+   ],
+   "display_values": [
+    "9",
+    "0.108",
+    "0.037"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "With relative warehouse sizes kept, Karma beat max-min in 2 of 9 windows: mean fairness 0.656 against 0.684.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-run-2/primary.json#/karma_beats_maxmin/common",
+    "results/findings-summary.json#/common/mean_fairness"
+   ],
+   "display_values": [
+    "2",
+    "9",
+    "0.656",
+    "0.684"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Karma and max-min had the same mean usage: 0.822 with relative sizes kept and 0.636 with equal average demand.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-run-2/primary.json#/mean_usage"
+   ],
+   "display_values": [
+    "0.822",
+    "0.636"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "The cohort is under-powered: 9 of 24 planned windows, against 21 from the power analysis.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-run.json#/cohort",
+    "PROTOCOL.md"
+   ],
+   "display_values": [
+    "9",
+    "24",
+    "21"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "The baseline was outside tolerance: the strict < max-min < Karma ordering held in 1 of 2 baseline windows.",
+   "label": "actual local execution",
+   "evidence": [
+    "BASELINE_FIDELITY.md",
+    "results/baseline/dev-baseline.json"
+   ],
+   "display_values": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "A clean rerun matched 312 of 312 fields at 1e-12.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/rerun.json#/leaves_compared",
+    "results/rerun.json#/matched"
+   ],
+   "display_values": [
+    "312",
+    "1e-12"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "A separate validator passed 29 of 29 checks and rejected 8 of 8 planted corruptions.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json#/checks",
+    "CONTINUATION.md"
+   ],
+   "display_values": [
+    "29",
+    "8"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "Demand comes from the first 1,000,000 Snowset rows, about 1.4% of the trace, with users as warehouses.",
+   "label": "actual local execution",
+   "evidence": [
+    "FEASIBILITY.md",
+    "BASELINE_FIDELITY.md"
+   ],
+   "display_values": [
+    "1,000,000",
+    "1.4"
+   ]
+  }
+ ]
+}

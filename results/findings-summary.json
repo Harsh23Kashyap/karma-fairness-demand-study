@@ -1,0 +1,20 @@
+{
+ "run_dir": "results/extension-run-2",
+ "n_windows": 9,
+ "common": {
+  "mean_fairness": {
+   "strict": 0.014880576329991893,
+   "maxmin": 0.6843273529377935,
+   "karma": 0.6555055002287368
+  },
+  "mean_d_karma_minus_maxmin": -0.028821852709056756
+ },
+ "per_user": {
+  "mean_fairness": {
+   "strict": 0.0015575519613108696,
+   "maxmin": 0.037320987654320986,
+   "karma": 0.1083970470202039
+  },
+  "mean_d_karma_minus_maxmin": 0.07107605936588292
+ }
+}

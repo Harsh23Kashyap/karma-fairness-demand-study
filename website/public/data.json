@@ -1,0 +1,378 @@
+{
+ "schema": 1,
+ "package_version": "1.0.0",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "Over 9 evaluation windows (24 planned), the paired contrast C had mean 0.100 with 95% t interval [0.058, 0.141], meeting the sealed target.",
+   "display_values": [
+    "9",
+    "24",
+    "0.100",
+    "95",
+    "0.058",
+    "0.141"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "C was positive in 9 of 9 windows, and 7 of 9 windows were discordant.",
+   "display_values": [
+    "9",
+    "7"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "With equal average demand per warehouse, Karma beat max-min in 9 of 9 windows: mean fairness 0.108 against 0.037.",
+   "display_values": [
+    "9",
+    "0.108",
+    "0.037"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "With relative warehouse sizes kept, Karma beat max-min in 2 of 9 windows: mean fairness 0.656 against 0.684.",
+   "display_values": [
+    "2",
+    "9",
+    "0.656",
+    "0.684"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Karma and max-min had the same mean usage: 0.822 with relative sizes kept and 0.636 with equal average demand.",
+   "display_values": [
+    "0.822",
+    "0.636"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "The cohort is under-powered: 9 of 24 planned windows, against 21 from the power analysis.",
+   "display_values": [
+    "9",
+    "24",
+    "21"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "The baseline was outside tolerance: the strict < max-min < Karma ordering held in 1 of 2 baseline windows.",
+   "display_values": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "A clean rerun matched 312 of 312 fields at 1e-12.",
+   "display_values": [
+    "312",
+    "1e-12"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "A separate validator passed 29 of 29 checks and rejected 8 of 8 planted corruptions.",
+   "display_values": [
+    "29",
+    "8"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "Demand comes from the first 1,000,000 Snowset rows, about 1.4% of the trace, with users as warehouses.",
+   "display_values": [
+    "1,000,000",
+    "1.4"
+   ]
+  }
+ ],
+ "windows_source": "results/extension-run-2/windows.json",
+ "windows_source_sha256": "6fb16f5c13d3e3b5071ff0a1c851cd5a0fb7b77df220a4279aca3040f790d55b",
+ "windows": [
+  {
+   "start_s": 1519484400.0,
+   "seed": 0,
+   "contrast": 0.12196717761141201,
+   "common": {
+    "fairness": {
+     "strict": 0.01329994763253996,
+     "maxmin": 0.8310515737301245,
+     "karma": 0.7599153942480716
+    },
+    "usage": {
+     "strict": 0.04814444444444444,
+     "maxmin": 0.9012811111111111,
+     "karma": 0.9012811111111111
+    },
+    "d_karma_minus_maxmin": -0.07113617948205286
+   },
+   "per_user": {
+    "fairness": {
+     "strict": 0.0013652629887676555,
+     "maxmin": 0.051111111111111114,
+     "karma": 0.10194210924047027
+    },
+    "usage": {
+     "strict": 0.057576666666666665,
+     "maxmin": 0.5960322222222222,
+     "karma": 0.5960322222222222
+    },
+    "d_karma_minus_maxmin": 0.05083099812935916
+   }
+  },
+  {
+   "start_s": 1519506000.0,
+   "seed": 1,
+   "contrast": 0.17937722664903677,
+   "common": {
+    "fairness": {
+     "strict": 0.013623978201634877,
+     "maxmin": 0.7315421761517352,
+     "karma": 0.6121772183812193
+    },
+    "usage": {
+     "strict": 0.05116333333333333,
+     "maxmin": 0.8245711111111111,
+     "karma": 0.8245711111111111
+    },
+    "d_karma_minus_maxmin": -0.11936495777051592
+   },
+   "per_user": {
+    "fairness": {
+     "strict": 0.001393037037037037,
+     "maxmin": 0.03266666666666666,
+     "karma": 0.0926789355451875
+    },
+    "usage": {
+     "strict": 0.05945888888888889,
+     "maxmin": 0.6230855555555556,
+     "karma": 0.6230855555555556
+    },
+    "d_karma_minus_maxmin": 0.06001226887852083
+   }
+  },
+  {
+   "start_s": 1519570800.0,
+   "seed": 2,
+   "contrast": 0.05544444444444445,
+   "common": {
+    "fairness": {
+     "strict": 0.014143026859179453,
+     "maxmin": 0.9089409072908875,
+     "karma": 0.9089409072908875
+    },
+    "usage": {
+     "strict": 0.05885111111111111,
+     "maxmin": 0.9387955555555556,
+     "karma": 0.9387955555555556
+    },
+    "d_karma_minus_maxmin": 0.0
+   },
+   "per_user": {
+    "fairness": {
+     "strict": 0.0011124691358024691,
+     "maxmin": 0.04644444444444444,
+     "karma": 0.10188888888888889
+    },
+    "usage": {
+     "strict": 0.07294111111111111,
+     "maxmin": 0.6686522222222222,
+     "karma": 0.6686522222222222
+    },
+    "d_karma_minus_maxmin": 0.05544444444444445
+   }
+  },
+  {
+   "start_s": 1519592400.0,
+   "seed": 3,
+   "contrast": 0.07355555555555555,
+   "common": {
+    "fairness": {
+     "strict": 0.011299435028248588,
+     "maxmin": 0.9616195856873823,
+     "karma": 0.9616195856873823
+    },
+    "usage": {
+     "strict": 0.043285555555555556,
+     "maxmin": 0.9687955555555555,
+     "karma": 0.9687955555555555
+    },
+    "d_karma_minus_maxmin": 0.0
+   },
+   "per_user": {
+    "fairness": {
+     "strict": 0.0011111111111111111,
+     "maxmin": 0.021333333333333333,
+     "karma": 0.09488888888888888
+    },
+    "usage": {
+     "strict": 0.057757777777777776,
+     "maxmin": 0.5910322222222222,
+     "karma": 0.5910322222222222
+    },
+    "d_karma_minus_maxmin": 0.07355555555555555
+   }
+  },
+  {
+   "start_s": 1519657200.0,
+   "seed": 4,
+   "contrast": 0.07072926447574332,
+   "common": {
+    "fairness": {
+     "strict": 0.028169014084507043,
+     "maxmin": 0.8871392801251956,
+     "karma": 0.8759655712050078
+    },
+    "usage": {
+     "strict": 0.08413111111111111,
+     "maxmin": 0.9347833333333333,
+     "karma": 0.9347833333333333
+    },
+    "d_karma_minus_maxmin": -0.011173708920187764
+   },
+   "per_user": {
+    "fairness": {
+     "strict": 0.0022222222222222222,
+     "maxmin": 0.038,
+     "karma": 0.09755555555555556
+    },
+    "usage": {
+     "strict": 0.1034111111111111,
+     "maxmin": 0.70016,
+     "karma": 0.70016
+    },
+    "d_karma_minus_maxmin": 0.05955555555555556
+   }
+  },
+  {
+   "start_s": 1519678800.0,
+   "seed": 5,
+   "contrast": 0.031493343276831065,
+   "common": {
+    "fairness": {
+     "strict": 0.013003179302572039,
+     "maxmin": 0.49618988342557235,
+     "karma": 0.5345854290376302
+    },
+    "usage": {
+     "strict": 0.07308333333333333,
+     "maxmin": 0.7769133333333333,
+     "karma": 0.7769133333333333
+    },
+    "d_karma_minus_maxmin": 0.038395545612057824
+   },
+   "per_user": {
+    "fairness": {
+     "strict": 0.0011141975308641976,
+     "maxmin": 0.038,
+     "karma": 0.1078888888888889
+    },
+    "usage": {
+     "strict": 0.07564777777777777,
+     "maxmin": 0.6677488888888888,
+     "karma": 0.6677488888888888
+    },
+    "d_karma_minus_maxmin": 0.06988888888888889
+   }
+  },
+  {
+   "start_s": 1519743600.0,
+   "seed": 6,
+   "contrast": 0.05457055239292488,
+   "common": {
+    "fairness": {
+     "strict": 0.008738082466734725,
+     "maxmin": 0.416972284562191,
+     "karma": 0.4268834460920873
+    },
+    "usage": {
+     "strict": 0.06111111111111111,
+     "maxmin": 0.6827333333333333,
+     "karma": 0.6827333333333333
+    },
+    "d_karma_minus_maxmin": 0.009911161529896295
+   },
+   "per_user": {
+    "fairness": {
+     "strict": 0.0013333333333333333,
+     "maxmin": 0.04544444444444445,
+     "karma": 0.10992615836726562
+    },
+    "usage": {
+     "strict": 0.06472666666666667,
+     "maxmin": 0.6258722222222223,
+     "karma": 0.6258722222222223
+    },
+    "d_karma_minus_maxmin": 0.06448171392282118
+   }
+  },
+  {
+   "start_s": 1519765200.0,
+   "seed": 7,
+   "contrast": 0.15165445873434968,
+   "common": {
+    "fairness": {
+     "strict": 0.010050251256281407,
+     "maxmin": 0.4545711608891917,
+     "karma": 0.377916702154842
+    },
+    "usage": {
+     "strict": 0.052608888888888886,
+     "maxmin": 0.6406455555555556,
+     "karma": 0.6406455555555556
+    },
+    "d_karma_minus_maxmin": -0.07665445873434967
+   },
+   "per_user": {
+    "fairness": {
+     "strict": 0.0021443589565860307,
+     "maxmin": 0.020888888888888887,
+     "karma": 0.09588888888888888
+    },
+    "usage": {
+     "strict": 0.05946888888888889,
+     "maxmin": 0.6114522222222222,
+     "karma": 0.6114522222222222
+    },
+    "d_karma_minus_maxmin": 0.075
+   }
+  },
+  {
+   "start_s": 1519830000.0,
+   "seed": 8,
+   "contrast": 0.16028918553415938,
+   "common": {
+    "fairness": {
+     "strict": 0.02159827213822894,
+     "maxmin": 0.4709193245778612,
+     "karma": 0.44154524796150246
+    },
+    "usage": {
+     "strict": 0.06428,
+     "maxmin": 0.7277022222222223,
+     "karma": 0.7277022222222223
+    },
+    "d_karma_minus_maxmin": -0.029374076616358713
+   },
+   "per_user": {
+    "fairness": {
+     "strict": 0.0022219753360737697,
+     "maxmin": 0.042,
+     "karma": 0.17291510891780068
+    },
+    "usage": {
+     "strict": 0.07510555555555555,
+     "maxmin": 0.6417488888888889,
+     "karma": 0.6417488888888889
+    },
+    "d_karma_minus_maxmin": 0.13091510891780067
+   }
+  }
+ ],
+ "data_sha256": "50c3d16445e786195d45e17291391a9c328a62d957a94f9bde035090ba9170f7"
+}

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Karma's fairness lead and equal demand: an independent study</title>
+  <meta name="description" content="A rerun and extension of Karma (OSDI 2023) on Snowset-derived demand: does Karma's fairness lead over max-min depend on equal average demand?">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" class="error" hidden>
+      <p>The saved results could not be loaded. The file data.json was missing, unreadable or in an unexpected shape.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <header class="first">
+        <div class="lede">
+          <p class="kicker">Independent study of Karma, OSDI 2023</p>
+          <h1>Does Karma's fairness lead over max-min need every user to have the same average demand?</h1>
+          <h2 class="h-small">What the paper showed</h2>
+          <p>Karma shares a pool of memory slices by credits: a user who lends its fair share earns credits and a user who borrows beyond it spends them. On the paper's Snowset workload this kept long-term allocations more even across users than per-quantum max-min, at the same usage.</p>
+          <h2 class="h-small">Our finding, equal average demand per warehouse</h2>
+          <p class="finding">Karma beat max-min in <strong>9 of 9</strong> windows: mean fairness <strong>0.108</strong> against <strong>0.037</strong>. Max-min on the identical demand series is the control.</p>
+          <p class="actions"><a class="button" href="#bench">Inspect a window</a> <button id="export-top" type="button" class="button secondary">Export this window</button></p>
+        </div>
+        <aside class="saved" aria-labelledby="saved-title">
+          <h2 id="saved-title" class="h-small">Saved example: one window, equal average demand</h2>
+          <div id="saved-ledger" class="ledger"></div>
+        </aside>
+      </header>
+
+      <div class="halves">
+        <section aria-labelledby="paper-title" class="half">
+          <h2 id="paper-title">The paper: Karma on its own demand traces</h2>
+          <h3>What it set out to do</h3>
+          <p>Show that a fixed fair share per quantum is not fair over time when demand is bursty, and that credits can make each user's total allocation track its fair share while every slice stays in use.</p>
+          <h3>Its method in plain terms</h3>
+          <p>Each quantum, Karma gives each user a guaranteed part of its fair share and pools the rest. Users with spare demand borrow pooled and lent slices in order of credits, and users who lend earn them. Fairness is the worst-off user's welfare divided by the best-off user's.</p>
+          <h3>What we reproduced, and how close we came</h3>
+          <p>We ran the authors' released simulator, unmodified, on demand we derived from the first 1,000,000 Snowset rows, about 1.4% of the trace, with warehouses as users. The baseline was outside our stated tolerance: the strict &lt; max-min &lt; Karma ordering held in 1 of 2 baseline windows, and Karma's fairness level sat well below the paper's.</p>
+        </section>
+        <section aria-labelledby="ours-title" class="half">
+          <h2 id="ours-title">Our extension: equal average demand against relative sizes</h2>
+          <p>Each window was run twice on the same sampled warehouses: once with every warehouse scaled to the same average demand, once with one common scale that keeps relative sizes. The contrast C is the Karma minus max-min fairness gap under equal demand, minus the same gap with sizes kept.</p>
+          <h3>Contrast C over 9 windows</h3>
+          <p>Mean C was <strong>0.100</strong>, 95% t interval [0.058, 0.141], meeting the sealed target. C was positive in 9 of 9 windows, and 7 of 9 were discordant. The cohort is under-powered: 9 of 24 planned windows, against 21 from the power analysis.</p>
+          <h3>With equal average demand per warehouse</h3>
+          <p>Karma beat max-min in 9 of 9 windows, mean fairness 0.108 against 0.037. Mean usage was 0.636 for both.</p>
+          <h3>With relative warehouse sizes kept</h3>
+          <p>Karma beat max-min in 2 of 9 windows, mean fairness 0.656 against 0.684, with mean usage 0.822 for both. The paper has Karma ahead here. We read this as a difference in setup: our users are warehouses, our demand comes from a small query sample, and the paper's demand script is not released.</p>
+        </section>
+      </div>
+
+      <section id="bench" aria-labelledby="bench-title" class="bench">
+        <h2 id="bench-title">Window bench: 9 Snowset windows, both scalings</h2>
+        <p class="note">Per-window values come from the validated run, copied only after the validator passed and its input hashes matched.</p>
+        <div class="bench-grid">
+          <div class="window-list">
+            <h3 id="list-title" class="h-small">Choose a window</h3>
+            <ul id="windows" aria-labelledby="list-title"></ul>
+            <div class="walk">
+              <button id="play" type="button">Walk through all windows</button>
+              <button id="pause" type="button">Pause</button>
+              <p id="playstate" aria-live="polite">paused</p>
+            </div>
+          </div>
+          <div class="evidence">
+            <fieldset id="scaling">
+              <legend>Scaling</legend>
+              <label><input type="radio" name="scaling" value="per_user" checked> Equal average demand</label>
+              <label><input type="radio" name="scaling" value="common"> Relative sizes kept</label>
+            </fieldset>
+            <h3 id="evidence-title" class="h-small">Evidence ledger</h3>
+            <div id="evidence" class="ledger" aria-live="polite"></div>
+            <label class="compare" for="compare">Compare with
+              <select id="compare"></select>
+            </label>
+            <div id="comparison" class="ledger compare-ledger" aria-live="polite"></div>
+            <p><button id="export" type="button">Export the chosen windows</button></p>
+            <p class="note">The export carries the package version, the data hash and the claim ids. Check it with <code>python3 website/tools/check_export.py &lt;file&gt;</code>.</p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="chart-title" class="chart-block">
+        <h2 id="chart-title">Mean fairness over 9 windows, by scaling</h2>
+        <figure>
+          <div id="chart"></div>
+          <figcaption>Karma against max-min, the worst-off warehouse's welfare divided by the best-off one's. Values from claims C3 and C4.</figcaption>
+        </figure>
+      </section>
+
+      <section aria-labelledby="more-title" class="more">
+        <h2 id="more-title">Methods, limits, evidence and sources</h2>
+        <details>
+          <summary>Methods</summary>
+          <p>The authors' simulator at commit 7312070, run as released: strict partitioning, per-quantum max-min and Karma with half of each fair share pooled. Demand per warehouse is the per-second sum of memory used by its running queries, our own derivation. The protocol was sealed before the extension ran, and a clean rerun matched 312 of 312 fields at 1e-12.</p>
+        </details>
+        <details>
+          <summary>Limits</summary>
+          <p>The cohort is under-powered at 9 of 24 planned windows. Demand comes from about 1.4% of the trace with warehouses standing in for customers. Only allocation metrics were run; nothing here speaks to the paper's throughput or latency results.</p>
+        </details>
+        <details>
+          <summary>Evidence</summary>
+          <p>A separate validator passed 29 of 29 checks and rejected 8 of 8 planted corruptions. Every claim on this page:</p>
+          <ol id="claims" class="claims"></ol>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <p>Karma paper and simulator by Midhul Vuppalapati, Giannis Fikioris, Rachit Agarwal, Asaf Cidon, Anurag Khandelwal and Éva Tardos; simulator under the Apache License 2.0. Snowset trace from the resource-disaggregation/snowset repository, Apache License 2.0, open for research and education use. Design review used Unslop by Damir Sokolovsky, CC BY 4.0.</p>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of Karma: Resource Allocation for Dynamic Demands (OSDI 2023); not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

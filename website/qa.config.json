@@ -1,0 +1,17 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["study-033-prefs"],
+  "steps": [
+    {"name": "choose a window", "actions": [{"click": "#windows li:nth-child(3) button"}], "expect": [{"text": ["#evidence .ledger-head", "25 Feb 2018, 15:00 UTC"]}]},
+    {"name": "switch to relative sizes kept", "actions": [{"click": "input[value=common]"}], "expect": [{"text": ["#evidence .ledger-head", "Relative sizes kept"]}]},
+    {"name": "compare with another window", "actions": [{"select": ["#compare", "7"]}], "expect": [{"text": ["#comparison .ledger-head", "27 Feb 2018, 21:00 UTC"]}]},
+    {"name": "open evidence", "actions": [{"click": "details:nth-of-type(3) summary"}], "expect": [{"count": ["#claims li", 10]}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "colorSchemes": ["dark"],
+  "minTabStops": 8
+}

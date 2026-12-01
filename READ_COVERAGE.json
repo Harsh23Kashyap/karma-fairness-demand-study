@@ -1,0 +1,120 @@
+{
+ "paper": {
+  "title": "Karma: Resource Allocation for Dynamic Demands",
+  "version": "OSDI 2023 camera-ready PDF from the author page",
+  "url": "https://www.cs.cornell.edu/~ragarwal/pubs/karma.pdf",
+  "pdf_sha256": "de74604db0e57982d6dd3f998cec9fd272948fe7b6305159ae89073b41fc4351"
+ },
+ "depth": "express",
+ "sections_read": [
+  "Abstract",
+  "1 Introduction",
+  "3.2 Karma design (3.2.1 credits, 3.2.2 prioritized allocation, Algorithm 1, Figure 3 example)",
+  "3.4 practical notes (new users, different fair shares, alpha interpretation; page 9 part)",
+  "4 Karma Implementation Details (pages 9 to 10)",
+  "5 Evaluation: setup, workload, default parameters, metrics",
+  "5.1 Understanding Karma Benefits",
+  "5.2 Karma Incentives",
+  "5.3 Karma Sensitivity Analysis",
+  "6 Related Work (page 13 part)"
+ ],
+ "pages_total": 18,
+ "pages_read": 8,
+ "pages_skimmed": 10,
+ "pages_read_list": [
+  1,
+  2,
+  5,
+  9,
+  10,
+  11,
+  12,
+  13
+ ],
+ "pages_skimmed_list": [
+  3,
+  4,
+  6,
+  7,
+  8,
+  14,
+  15,
+  16,
+  17,
+  18
+ ],
+ "figures_total": 8,
+ "figures_inspected": [
+  {
+   "figure": "Figure 6",
+   "how": "page 11 rendered as image at 110 dpi"
+  },
+  {
+   "figure": "Figure 8",
+   "how": "page 13 rendered as image at 110 dpi"
+  },
+  {
+   "figure": "Figure 7",
+   "how": "caption and axis text only"
+  },
+  {
+   "figure": "Figure 3",
+   "how": "caption and text walk-through only"
+  }
+ ],
+ "code": {
+  "repo": "https://github.com/resource-disaggregation/karma",
+  "commit": "731207035191079cea414575a82756b6fccdc9e6",
+  "license": "Apache-2.0",
+  "files_read": [
+   {
+    "path": "README.md",
+    "lines": 40
+   },
+   {
+    "path": "simulator/allocator/allocator.py",
+    "lines": 200
+   },
+   {
+    "path": "simulator/allocator/maxmin.py",
+    "lines": 64
+   },
+   {
+    "path": "simulator/allocator/static.py",
+    "lines": 28
+   },
+   {
+    "path": "simulator/allocator/__init__.py",
+    "lines": 4
+   },
+   {
+    "path": "simulator/util/util.py",
+    "lines": 60
+   }
+  ]
+ },
+ "excluded": [
+  {
+   "path": "jiffy-implementation/",
+   "reason": "C++ CMake end-to-end EC2 system; wall-clock throughput results out of scope"
+  },
+  {
+   "path": "algorithm/",
+   "reason": "C++ library; the Python simulator covers the reproduced code path"
+  },
+  {
+   "path": "simulator/allocator/allocator_inc.py",
+   "reason": "incremental variant not on the reproduced path; not read"
+  },
+  {
+   "path": "simulator/allocator/allocator.py lines 201-329",
+   "reason": "fast helper bodies not yet read; read before running in the execute stage"
+  }
+ ],
+ "open_questions": [
+  "How the paper turned Snowset per-query rows into per-user memory demand per one-second quantum; the preparation script and the 5-column CSV the simulator loader expects are not in the repo.",
+  "How the simulator models alpha: it uses public_blocks for shared slices; mapping public_blocks to alpha (shared = n*(1-alpha)*f) must be confirmed in code.",
+  "Which 100 users and which 15-minute window the paper sampled; only 'randomly chosen' is stated, with no seed.",
+  "Figure 6(e) and 8(c) values are read off bar and line charts; exact numbers are not tabulated. Text gives max-min best-off to worst-off ratio 4x and Karma 1.5x."
+ ]
+}
