@@ -13,4 +13,3 @@ All checked 2026-12-01.
 | Publications page | https://www.cs.cornell.edu/~ragarwal/publications.html | page dated "September 2026" | not applicable | candidate papers, code links |
 | Impact and collaborators pages | https://www.cs.cornell.edu/~ragarwal/impact.html, https://www.cs.cornell.edu/~ragarwal/collaborators.html | fetched 2026-12-01 | not applicable | searched for applicant instructions (none found) |
 
-The pre-screen file `tracker/eligibility/rachit-agarwal-cornell.json` did not exist on 2026-12-01, so nothing was taken from it.
